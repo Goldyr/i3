@@ -278,6 +278,10 @@ bindsym $mod+e exec "nemo"
 assign [class="Spotify"] $ws10
 assign [class="zen"] $ws2
 
+#screenshot -interactive(makes the window appear) -clipboard -area
+# bindsym --release $mod+q exec "gnome-screenshot -c -a"
+bindsym --release $mod+q exec "gnome-screenshot -a"
+
 #startup programs
 exec i3-sensible-terminal
 exec spotify
