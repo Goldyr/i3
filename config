@@ -115,6 +115,9 @@ bindsym $mod+s layout stacking
 #default = $mod+w
 bindsym $mod+t layout tabbed
 
+# Cycle specifically through the current tab group
+bindsym $mod+q focus next
+
 #default = $mod+e
 bindsym $mod+space layout toggle split
 
@@ -168,8 +171,8 @@ bindsym $mod+Shift+9 move container to workspace number $ws9
 bindsym $mod+Shift+0 move container to workspace number $ws10
 
 #Monitors workspaces
-set $left_screen DP-2
-set $right_screen HDMI-0
+set $left_screen DP-0
+set $right_screen DP-0
 
 #Assigning workspaces to monitor
 workspace $ws1 output $left_screen
@@ -248,17 +251,25 @@ bar {
     }
 }
 
+# default
 # class                 border|backgr|text|indicator|child_border
 # client.focused          $lightgray $lightgray $bg $purple $darkgray
 # client.focused_inactive $darkgray $darkgray $lightgray $purple $darkgray
 # client.unfocused        $darkgray $darkgray $lightgray $purple $darkgray
 # client.urgent           $red $red $white $red $red
 
+#el que vengo usando
 #                        border      backgr  text        indic   child
-client.focused          $darkgray   $darkgray $lightgray  $purple $darkgray
-client.focused_inactive $lightgray  $lightgray $bg       $purple $darkgray
-client.unfocused        $bg         $bg     $white      $purple $darkgray
-client.urgent           $red        $red    $white      $red    $red
+# client.focused          $darkgray   $darkgray $lightgray  $purple $darkgray
+# client.focused_inactive $lightgray  $lightgray $bg       $purple $darkgray
+# client.unfocused        $bg         $bg     $white      $purple $darkgray
+# client.urgent           $red        $red    $white      $red    $red
+
+# class                 border|     backgr| text|       indicator|  child_border
+client.focused          $darkgray   $gray   $bg   $purple     $darkgray
+client.focused_inactive $bg  $bg   $grey         $purple     $darkgray
+client.unfocused        $bg         $bg     $white      $purple     $darkgray
+client.urgent           $red        $red    $white      $red        $red
 
 #Requires playerctl
 # Media player controls
@@ -275,15 +286,17 @@ exec_always feh --bg-fill $HOME/Pictures/desktop.jpg
 bindsym $mod+e exec "nemo" 
 
 #assigning to workspaces
-assign [class="Spotify"] $ws10
+# assign [class="Spotify"] $ws10
 assign [class="zen"] $ws2
 
 #screenshot -interactive(makes the window appear) -clipboard -area
 # bindsym --release $mod+q exec "gnome-screenshot -c -a"
-bindsym --release $mod+q exec "gnome-screenshot -a"
+bindsym --release $mod+Shift+q exec "gnome-screenshot -a"
 
 #startup programs
 exec i3-sensible-terminal
-exec spotify
+# exec spotify
 exec flatpak run app.zen_browser.zen
 
+#lock time
+exec --no-startup-id xset s 3600
